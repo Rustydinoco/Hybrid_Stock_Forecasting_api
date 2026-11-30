@@ -25,7 +25,7 @@ st.markdown(
 
 @st.cache_resource
 def get_model():
-    return load_model
+    return load_model()
 
 
 @st.cache_data(ttl=300)
