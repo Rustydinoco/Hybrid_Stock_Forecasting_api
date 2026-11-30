@@ -2,7 +2,9 @@ import streamlit as st
 import requests
 import pandas as pd
 import matplotlib.pyplot as plt
+import os
 
+API_URL= os.getenv("API_URL", "http://localhost:8000")
 # Page Configuration
 st.set_page_config(
     page_title="AI Stock Predictor Dashboard",
@@ -26,8 +28,9 @@ if predict_button:
     with st.spinner("Fetching data and making prediction ..."):
         try:
                 response = requests.post(
-                    "http://localhost:8000/predict",
-                    json={"ticker": ticker, "days": 30}
+                    f"{API_URL}/predict",
+                    json={"ticker": ticker, "days": 30},
+                    timeout=30}
                 )
                 response.raise_for_status()
                 result = response.json()
