@@ -4,7 +4,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import os
 
-API_URL= os.getenv("API_URL", "http://localhost:8000")
+API_URL= os.getenv("API_URL", "http://localhost:8050")
 # Page Configuration
 st.set_page_config(
     page_title="AI Stock Predictor Dashboard",
