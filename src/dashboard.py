@@ -30,7 +30,7 @@ if predict_button:
                 response = requests.post(
                     f"{API_URL}/predict",
                     json={"ticker": ticker, "days": 30},
-                    timeout=30}
+                    timeout=30
                 )
                 response.raise_for_status()
                 result = response.json()
