@@ -4,7 +4,7 @@ import pandas as pd
 import streamlit as st
 import yfinance as yf
 
-from src.loader import trained_model
+from src.loader import load_model
 from src.raf import historical_signal
 
 MODEL_WINDOW_SIZE = 30
